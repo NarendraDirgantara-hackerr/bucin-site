@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Venna ♡</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #ffe4e9 0%, #ffd1dc 50%, #fec8d8 100%);
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --accent-pink: #ff758f;
+            --deep-pink: #ff4d6d;
+            --text-color: #5c3d46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        /* Floating Background Hearts */
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 117, 143, 0.3);
+            animation: floatUp 6s infinite linear;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Glassmorphism Card Container */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            padding: 40px 30px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(255, 117, 143, 0.2);
+            z-index: 10;
+            position: relative;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px;
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(255, 117, 143, 0.3);
+        }
+
+        .heart-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--deep-pink);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            border: 2px solid #fff;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--deep-pink);
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #8c6b74;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        /* Interactive Message Box */
+        .message-box {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            background: var(--accent-pink);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(255, 117, 143, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--deep-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.5);
+        }
+
+        /* Modal Pop-up */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 320px;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content h2 {
+            font-family: 'Sacramento', cursive;
+            font-size: 38px;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Card Utama -->
+    <div class="card">
+        <div class="avatar-wrapper">
+            <!-- Ganti URL foto di bawah ini dengan foto Venna jika ada -->
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Venna">
+            <div class="heart-badge"><i class="fa-solid fa-heart"></i></div>
+        </div>
+
+        <h1>Hi, Welcome Venna! ✨</h1>
+        <p class="subtitle">Special Web For You</p>
+
+        <div class="message-box">
+            <p id="typed-text">Ada sesuatu yang mau aku omongin ke kamu...</p>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn" onclick="nextMessage()"><i class="fa-solid fa-sparkles"></i> Lanjut</button>
+            <button class="btn" onclick="showModal()"><i class="fa-solid fa-paper-plane"></i> Pesan Utama</button>
+        </div>
+    </div>
+
+    <!-- Pop-up Rahasia -->
+    <div class="modal" id="myModal">
+        <div class="modal-content">
+            <h2>Dear Venna,</h2>
+            <p style="font-size: 14px; color: #666; margin-bottom: 20px;">
+                Makasih ya udah selalu bikin hari-hari Naren terasa lebih cerah. Kamu itu lucu, berharga, dan selalu berhasil bikin tersenyum. Stay cute & awesome, Venna! ✨
+            </p>
+            <button class="btn" style="margin: 0 auto;" onclick="closeModal()">Tutup ♡</button>
+        </div>
+    </div>
+
+    <script>
+        // Efek Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // Teks Berganti Saat Tombol Klik
+        const messages = [
+            "Kamu tahu gak? Hari-hari biasa terasa jauh lebih seru kalau ada kamu.",
+            "Visual kamu tuh kayak soft pink, nenangin tapi tetep keliatan cantik banget.",
+            "Cuma mau bilang, makasih ya udah hadir dan jadi sosok teman (?) favorit naren! 💖"
+        ];
+        let index = 0;
+
+        function nextMessage() {
+            index = (index + 1) % messages.length;
+            const textElement = document.getElementById('typed-text');
+            textElement.style.opacity = 0;
+            setTimeout(() => {
+                textElement.innerText = messages[index];
+                textElement.style.opacity = 1;
+            }, 200);
+        }
+
+        // Modal Functionality
+        function showModal() {
+            document.getElementById('myModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
